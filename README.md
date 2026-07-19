@@ -16,14 +16,25 @@ Event**. Then click **Add to Google Calendar**, **Add to Outlook**, or
 
 ## Hosting on GitHub Pages
 
-1. Push this repo to GitHub.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to `Deploy from a branch`.
-4. Pick the branch (e.g. `main`) and folder `/ (root)`, then **Save**.
-5. GitHub will publish the site at `https://<username>.github.io/<repo>/`.
+Deployment is automated via `.github/workflows/deploy.yml`, which runs on
+every push to `main` and can also be triggered manually.
+
+One-time setup:
+
+1. Go to **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to `GitHub Actions`.
+3. The workflow will publish the site at `https://<username>.github.io/<repo>/`
+   on the next push to `main`, or immediately via **Actions → Deploy GitHub
+   Pages → Run workflow**.
 
 ## Files
 
 - `index.html` — page markup and form
 - `style.css` — styling
 - `script.js` — dropdown population, date math, and calendar link/`.ics` generation
+- `.github/workflows/deploy.yml` — deploys to GitHub Pages on push to `main` or manual dispatch
+
+## Contributing
+
+`main` is the default branch and is protected — all changes go through a
+feature branch and a pull request, no direct commits to `main`.
