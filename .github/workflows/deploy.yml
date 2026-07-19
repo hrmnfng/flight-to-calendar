@@ -28,6 +28,16 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Generate config.js from secret
+        env:
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+        run: |
+          cat > config.js <<EOF
+          window.APP_CONFIG = {
+            RAPIDAPI_KEY: "${RAPIDAPI_KEY}"
+          };
+          EOF
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

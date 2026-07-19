@@ -9,7 +9,7 @@
 <body>
   <main class="card">
     <h1>✈️ Flight to Calendar</h1>
-    <p class="subtitle">Enter your flight number and date to add a calendar reminder in one click.</p>
+    <p class="subtitle">Enter your flight number and date. We'll look up the real departure/arrival times, airports, and terminals, then build a one-click calendar event.</p>
 
     <form id="flight-form">
       <label for="flight-number">Flight number</label>
@@ -29,11 +29,30 @@
         <select id="year" name="year" required aria-label="Year"></select>
       </div>
 
-      <button type="submit">Create Calendar Event</button>
+      <button id="submit-button" type="submit">Look Up Flight</button>
     </form>
 
+    <p id="status" class="status hidden" role="status"></p>
+
+    <section id="choices" class="choices hidden">
+      <h2>Multiple matches found — pick yours</h2>
+      <div id="choices-list" class="choices-list"></div>
+    </section>
+
     <section id="result" class="result hidden">
-      <h2>Add "<span id="result-flight"></span>" to your calendar</h2>
+      <h2 id="result-title"></h2>
+
+      <dl class="details">
+        <dt>Departure</dt>
+        <dd id="detail-departure"></dd>
+        <dt>Arrival</dt>
+        <dd id="detail-arrival"></dd>
+        <dt>Duration</dt>
+        <dd id="detail-duration"></dd>
+        <dt>Aircraft</dt>
+        <dd id="detail-aircraft"></dd>
+      </dl>
+
       <div class="buttons">
         <a id="google-link" class="btn google" target="_blank" rel="noopener">Add to Google Calendar</a>
         <a id="outlook-link" class="btn outlook" target="_blank" rel="noopener">Add to Outlook</a>
@@ -43,9 +62,13 @@
   </main>
 
   <footer>
-    <p>Works with Gmail (Google Calendar) and Outlook. No sign-in or data collection — everything runs in your browser.</p>
+    <p>Works with Gmail (Google Calendar) and Outlook. Flight data from AeroDataBox.</p>
   </footer>
 
+  <script src="config.js"></script>
+  <script src="providers/aerodatabox-provider.js"></script>
+  <script src="flight-service.js"></script>
+  <script src="calendar-links.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
