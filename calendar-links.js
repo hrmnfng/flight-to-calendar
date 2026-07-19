@@ -19,6 +19,16 @@ window.CalendarLinks = (function () {
     return date.toISOString().replace(/\.\d{3}Z$/, "Z");
   }
 
+  // RFC 5545 §3.3.11: backslash, semicolon, comma, and newline must be
+  // escaped in TEXT values (SUMMARY, DESCRIPTION, LOCATION).
+  function escapeIcsText(value) {
+    return String(value)
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\n/g, "\\n");
+  }
+
   function formatDuration(startUtc, endUtc) {
     if (!startUtc || !endUtc) return null;
     const totalMinutes = Math.round((endUtc.getTime() - startUtc.getTime()) / 60000);
@@ -98,9 +108,9 @@ window.CalendarLinks = (function () {
   }
 
   function buildIcs(flight) {
-    const title = buildTitle(flight);
-    const description = buildDescription(flight).replace(/\n/g, "\\n");
-    const location = buildLocation(flight);
+    const title = escapeIcsText(buildTitle(flight));
+    const description = escapeIcsText(buildDescription(flight));
+    const location = escapeIcsText(buildLocation(flight));
     const start = toCompactUtc(flight.departure.timeUtc);
     const end = toCompactUtc(flight.arrival.timeUtc);
     const now = new Date();
