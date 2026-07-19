@@ -23,6 +23,9 @@
     "July", "August", "September", "October", "November", "December"
   ];
 
+  // IATA flight number: 2-3 letter/digit airline code + 1-4 digit number + optional trailing letter suffix.
+  const FLIGHT_NUMBER_PATTERN = /^[A-Z0-9]{2,3}[0-9]{1,4}[A-Z]?$/;
+
   const ERROR_MESSAGES = {
     missing_key: "No flight data API key is configured. See README.md for setup.",
     unauthorized: "The flight data API key is missing or invalid.",
@@ -153,6 +156,11 @@
 
     const flightNumber = flightInput.value.trim().toUpperCase().replace(/\s+/g, "");
     if (!flightNumber) return;
+
+    if (!FLIGHT_NUMBER_PATTERN.test(flightNumber)) {
+      setStatus(`"${flightNumber}" doesn't look like a valid flight number (e.g. AA123).`, "error");
+      return;
+    }
 
     const isoDate = `${yearSelect.value}-${monthSelect.value}-${daySelect.value}`;
 
