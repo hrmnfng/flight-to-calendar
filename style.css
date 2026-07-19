@@ -94,6 +94,76 @@ button[type="submit"]:hover {
   background: #1d4ed8;
 }
 
+button[type="submit"]:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.status {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.status.hidden {
+  display: none;
+}
+
+.status.error {
+  color: #b91c1c;
+}
+
+.choices {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.choices.hidden {
+  display: none;
+}
+
+.choices h2 {
+  font-size: 0.95rem;
+  margin: 0 0 0.75rem;
+}
+
+.choices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.choice {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: #eef2f7;
+}
+
+.details {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.details dt {
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
+
+.details dd {
+  margin: 0.1rem 0 0;
+}
+
 .result {
   margin-top: 1.75rem;
   padding-top: 1.5rem;
