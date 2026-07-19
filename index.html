@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight to Calendar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>✈️ Flight to Calendar</h1>
+    <p class="subtitle">Enter your flight number and date to add a calendar reminder in one click.</p>
+
+    <form id="flight-form">
+      <label for="flight-number">Flight number</label>
+      <input
+        type="text"
+        id="flight-number"
+        name="flight-number"
+        placeholder="e.g. AA123"
+        autocomplete="off"
+        required
+      >
+
+      <label>Flight date</label>
+      <div class="date-row">
+        <select id="day" name="day" required aria-label="Day"></select>
+        <select id="month" name="month" required aria-label="Month"></select>
+        <select id="year" name="year" required aria-label="Year"></select>
+      </div>
+
+      <button type="submit">Create Calendar Event</button>
+    </form>
+
+    <section id="result" class="result hidden">
+      <h2>Add "<span id="result-flight"></span>" to your calendar</h2>
+      <div class="buttons">
+        <a id="google-link" class="btn google" target="_blank" rel="noopener">Add to Google Calendar</a>
+        <a id="outlook-link" class="btn outlook" target="_blank" rel="noopener">Add to Outlook</a>
+        <button id="ics-button" type="button" class="btn ics">Download .ics (Apple / other)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Works with Gmail (Google Calendar) and Outlook. No sign-in or data collection — everything runs in your browser.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
